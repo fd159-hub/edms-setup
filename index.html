@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>復旦公文與公告助手｜啟用</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="setup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>復旦公文與公告助手</h1>
+      <p>檢查這台電腦的安裝狀態，再到助手側欄完成個人設定。</p>
+      <button id="check" type="button">重新檢查</button>
+      <p id="summary" role="status" aria-live="polite"></p>
+    </header>
+
+    <section aria-labelledby="extension-title">
+      <h2 id="extension-title">Chrome 擴充功能</h2>
+      <p id="extension-status">等待檢查</p>
+      <a id="extension-install" hidden target="_blank" rel="noopener">安裝或更新擴充功能</a>
+      <p id="extension-fallback" hidden>請向資訊組取得校內安裝包。若已安裝，請確認目前使用的是安裝助手的 Chrome 個人資料。</p>
+    </section>
+    <section aria-labelledby="office-title">
+      <h2 id="office-title">Office 轉檔助手</h2>
+      <p id="office-status">等待檢查</p>
+      <a id="office-install" hidden target="_blank" rel="noopener">下載轉檔助手</a>
+      <p id="office-fallback" hidden>請使用校內安裝包中的「安裝轉檔助手.cmd」。裝好後回到本頁按「重新檢查」。</p>
+    </section>
+    <section aria-labelledby="profile-title">
+      <h2 id="profile-title">處室與公告設定</h2>
+      <p id="profile-status">等待檢查</p>
+      <p>點選 Chrome 工具列的公文助手圖示，從側欄開啟「環境設定」。</p>
+    </section>
+    <section aria-labelledby="mail-title">
+      <h2 id="mail-title">Gmail 寄送授權</h2>
+      <p id="mail-status">等待檢查</p>
+      <p>需要寄信時，在助手的「環境設定」按「連結 Google 帳號」。</p>
+    </section>
+    <noscript>請啟用 JavaScript，才能檢查安裝狀態。</noscript>
+  </main>
+</body>
+</html>
