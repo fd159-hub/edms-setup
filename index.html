@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>復旦公文與公告助手｜啟用</title>
-  <link rel="stylesheet" href="style.css?v=20261207-7">
+  <link rel="stylesheet" href="style.css?v=20261207-8">
   <script src="config.js" defer></script>
-  <script src="setup.js?v=20261207-7" defer></script>
+  <script src="setup.js?v=20261207-8" defer></script>
 </head>
 <body>
   <main>
@@ -22,40 +22,14 @@
     <section aria-labelledby="extension-title">
       <h2 id="extension-title">Chrome 擴充功能</h2>
       <p id="extension-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
-      <p id="extension-update" class="extension-update" role="status" hidden><strong id="extension-update-message"></strong> <a href="#current-package">前往校內下載</a></p>
-      <p class="extension-actions">
-        <a href="#install-guide">安裝包與安裝步驟</a>
-        <button id="open-extension-settings" type="button" aria-controls="extension-location" aria-expanded="false">查看這台電腦的安裝位置</button>
-      </p>
-      <div id="extension-location" class="extension-location" hidden>
-        <p>在公文助手的 Chrome「詳細資料」往下找到<strong>「來源」</strong>。未封裝擴充功能下方的資料夾連結，就是目前這個 Chrome 個人資料實際載入的位置。</p>
-        <p>若 Chrome 詳細資料沒有自動開啟，請複製下方網址，貼到同一個 Chrome 個人資料的網址列。</p>
-        <div class="location-address">
-          <label for="extension-location-url">Chrome 詳細資料網址</label>
-          <input id="extension-location-url" type="text" readonly>
-          <button id="copy-extension-location" type="button">複製網址</button>
-        </div>
-        <p id="extension-location-status" role="status"></p>
-      </div>
-      <div class="path-record">
-        <div id="saved-install-location" hidden>
-          <p><strong>已記錄的安裝資料夾</strong></p>
-          <code id="saved-install-path"></code>
-          <button id="copy-install-path" type="button">複製路徑</button>
-        </div>
-        <details id="edit-install-location">
-          <summary>記錄這台電腦的安裝資料夾</summary>
-          <p>複製 Chrome「來源」下方顯示的路徑，或點該連結開啟檔案總管，再複製檔案總管網址列的路徑。紀錄存於這個 Chrome 個人資料。</p>
-          <form id="install-location-form">
-            <label for="install-path-input">安裝資料夾路徑</label>
-            <input id="install-path-input" type="text" maxlength="4096" autocomplete="off" spellcheck="false" required>
-            <div class="extension-actions">
-              <button type="submit">儲存路徑</button>
-              <button id="remove-install-path" type="button" hidden>移除紀錄</button>
-            </div>
-          </form>
-        </details>
-        <p id="install-path-status" role="status"></p>
+      <div id="extension-update" class="extension-update" hidden>
+        <p id="extension-update-message" role="status"></p>
+        <p><strong>新版檔案要覆蓋到哪裡？</strong> Chrome 詳細資料的「來源」會顯示目前載入的資料夾。請把新版 ZIP 裡 <code>extension</code> 的內容覆蓋到該資料夾，再重新載入擴充功能。</p>
+        <p class="update-actions">
+          <button id="open-extension-settings" type="button" hidden>開啟 Chrome 詳細資料</button>
+          <a href="#current-package">前往校內下載</a>
+        </p>
+        <p id="extension-settings-fallback" hidden>請在同一個 Chrome 的網址列輸入 <code id="extension-settings-url"></code>。</p>
       </div>
     </section>
     <section aria-labelledby="office-title">
@@ -79,7 +53,6 @@
       <h2 id="install-title">校內手動安裝與更新</h2>
       <p><a id="current-package" data-version="1.0.80" href="https://drive.google.com/file/d/1sDzUc_eraBSUHWGAdwi6tA5-MyP5X_NC/view?usp=drivesdk" target="_blank" rel="noopener">開啟校內安裝包下載（1.0.80 ZIP）</a></p>
       <p>請使用復旦校內 Google 帳號開啟，並在 Google Drive 按「下載」。</p>
-      <p>已安裝的助手可用上方「查看這台電腦的安裝位置」確認原載入資料夾。</p>
 
       <h3>首次安裝</h3>
       <ol>
@@ -91,7 +64,7 @@
 
       <h3>已有校內固定 ID 版</h3>
       <ol>
-        <li>先保留尚未存檔的公告及公文作業，確認原擴充功能的載入資料夾。可先匯出自己的環境設定備份。</li>
+        <li>先保留尚未存檔的公告及公文作業。在 Chrome 擴充功能的「詳細資料」查看「來源」，確認原載入資料夾。可先匯出自己的環境設定備份。</li>
         <li>依安裝包說明覆蓋原載入資料夾的檔案，保留原擴充功能及相同的 Chrome 個人資料。</li>
         <li>在 <code>chrome://extensions</code> 對公文助手按「重新載入」，再回本頁檢查。已能連線到 Office 轉檔助手 1.2.0 的電腦可略過安裝轉檔助手。</li>
       </ol>

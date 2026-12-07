@@ -7,11 +7,8 @@ const statusIds = ['extension-status', 'office-status', 'profile-status', 'mail-
 const openSettings = element('open-extension-settings');
 const mailAccount = element('mail-account');
 const updateNotice = element('extension-update');
-const extensionLocation = element('extension-location');
-const locationUrl = element('extension-location-url');
-const locationStatus = element('extension-location-status');
-let canOpenSettings = false;
-locationUrl.value = 'chrome://extensions/?id=' + config.extensionId;
+const settingsFallback = element('extension-settings-fallback');
+element('extension-settings-url').textContent = 'chrome://extensions/?id=' + config.extensionId;
 
 function isOlderVersion(installed, available) {
   const versionPattern = /^\d{1,5}(?:\.\d{1,5}){0,3}$/u;
@@ -58,8 +55,9 @@ function showStatus(data) {
     element('extension-update-message').textContent =
       '有新版可更新 · 目前 ' + data.extensionVersion + '，校內最新版 ' + available;
     updateNotice.hidden = false;
+    openSettings.hidden = data.setupDetails !== true;
+    settingsFallback.hidden = data.setupDetails === true;
   }
-  canOpenSettings = data.setupDetails === true;
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
   const officeDetails = apps.length ? '已偵測 ' + apps.join('、') : '未偵測桌面版 Word 或 Excel';
   setStatus('office-status', office.connected
@@ -91,7 +89,8 @@ async function checkStatus() {
   element('summary').textContent = '正在檢查本機助手…';
   for (const id of statusIds) setStatus(id, '檢查中…', 'pending');
   if (updateNotice) updateNotice.hidden = true;
-  canOpenSettings = false;
+  openSettings.hidden = true;
+  settingsFallback.hidden = true;
   mailAccount.hidden = true;
   mailAccount.removeAttribute('src');
   element('mail-account-update').hidden = true;
@@ -114,107 +113,11 @@ async function checkStatus() {
 }
 
 openSettings.addEventListener('click', async () => {
-  extensionLocation.hidden = false;
-  openSettings.setAttribute('aria-expanded', 'true');
-  locationStatus.textContent = '';
-  if (!canOpenSettings) {
-    locationUrl.focus();
-    locationUrl.select();
-    return;
-  }
   openSettings.disabled = true;
   let opened = false;
   try { opened = (await requestExtension('OPEN_EXTENSION_SETTINGS'))?.opened === true; } catch {}
   openSettings.disabled = false;
-  if (!opened) {
-    locationUrl.focus();
-    locationUrl.select();
-  }
-});
-
-element('copy-extension-location').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(locationUrl.value);
-    locationStatus.textContent = '已複製 Chrome 詳細資料網址。';
-  } catch {
-    locationUrl.focus();
-    locationUrl.select();
-    locationStatus.textContent = '網址已選取。請按 Ctrl+C 複製。';
-  }
-});
-
-const installPathKey = 'fdes.edms-setup.install-path';
-const pathInput = element('install-path-input');
-const pathStatus = element('install-path-status');
-let savedPath = '';
-
-function normalizeInstallPath(input) {
-  let path = input.trim().replace(/^"(.*)"$/u, '$1');
-  if (/^file:\/\//iu.test(path)) {
-    try {
-      const url = new URL(path);
-      if (url.search || url.hash) return '';
-      const pathname = decodeURIComponent(url.pathname);
-      path = url.hostname ? '//' + url.hostname + pathname : pathname.replace(/^\/([a-z]:)/iu, '$1');
-    } catch {
-      return '';
-    }
-  }
-  path = path.replaceAll('/', '\\');
-  const windowsDirectory = /^(?:[a-z]:\\|\\\\[^\\<>:"|?*\p{Cc}]+\\[^\\<>:"|?*\p{Cc}]+)(?:[^<>:"|?*\p{Cc}])*$/iu;
-  return windowsDirectory.test(path) ? path : '';
-}
-
-function showInstallPath() {
-  element('saved-install-location').hidden = !savedPath;
-  element('saved-install-path').textContent = savedPath;
-  element('remove-install-path').hidden = !savedPath;
-  pathInput.value = savedPath;
-}
-
-try { savedPath = normalizeInstallPath(localStorage.getItem(installPathKey) ?? ''); } catch {}
-showInstallPath();
-
-element('install-location-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const path = normalizeInstallPath(pathInput.value);
-  if (!path) {
-    pathStatus.textContent = '請貼上完整的 Windows 資料夾路徑，例如 D:\\公文助手\\extension。';
-    pathInput.focus();
-    return;
-  }
-  savedPath = path;
-  showInstallPath();
-  try {
-    localStorage.setItem(installPathKey, savedPath);
-    pathStatus.textContent = '已儲存安裝資料夾。';
-  } catch {
-    pathStatus.textContent = '瀏覽器無法儲存。這筆路徑目前只顯示在這個分頁。';
-  }
-});
-
-element('remove-install-path').addEventListener('click', () => {
-  try {
-    localStorage.removeItem(installPathKey);
-    pathStatus.textContent = '已移除安裝資料夾紀錄。';
-  } catch {
-    pathStatus.textContent = '已清除畫面上的路徑，但無法存取瀏覽器紀錄。';
-  }
-  savedPath = '';
-  showInstallPath();
-  pathInput.focus();
-});
-
-element('copy-install-path').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(savedPath);
-    pathStatus.textContent = '已複製安裝資料夾路徑。';
-  } catch {
-    element('edit-install-location').open = true;
-    pathInput.focus();
-    pathInput.select();
-    pathStatus.textContent = '路徑已選取。請按 Ctrl+C 複製。';
-  }
+  settingsFallback.hidden = opened;
 });
 
 function focusSection(section) {
