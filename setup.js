@@ -7,6 +7,11 @@ const statusIds = ['extension-status', 'office-status', 'profile-status', 'mail-
 const openSettings = element('open-extension-settings');
 const mailAccount = element('mail-account');
 const updateNotice = element('extension-update');
+const extensionLocation = element('extension-location');
+const locationUrl = element('extension-location-url');
+const locationStatus = element('extension-location-status');
+let canOpenSettings = false;
+locationUrl.value = 'chrome://extensions/?id=' + config.extensionId;
 
 function isOlderVersion(installed, available) {
   const versionPattern = /^\d{1,5}(?:\.\d{1,5}){0,3}$/u;
@@ -54,7 +59,7 @@ function showStatus(data) {
       '有新版可更新 · 目前 ' + data.extensionVersion + '，校內最新版 ' + available;
     updateNotice.hidden = false;
   }
-  openSettings.hidden = data.setupDetails !== true;
+  canOpenSettings = data.setupDetails === true;
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
   const officeDetails = apps.length ? '已偵測 ' + apps.join('、') : '未偵測桌面版 Word 或 Excel';
   setStatus('office-status', office.connected
@@ -86,8 +91,7 @@ async function checkStatus() {
   element('summary').textContent = '正在檢查本機助手…';
   for (const id of statusIds) setStatus(id, '檢查中…', 'pending');
   if (updateNotice) updateNotice.hidden = true;
-  openSettings.hidden = true;
-  element('extension-open-error').hidden = true;
+  canOpenSettings = false;
   mailAccount.hidden = true;
   mailAccount.removeAttribute('src');
   element('mail-account-update').hidden = true;
@@ -110,11 +114,33 @@ async function checkStatus() {
 }
 
 openSettings.addEventListener('click', async () => {
+  extensionLocation.hidden = false;
+  openSettings.setAttribute('aria-expanded', 'true');
+  locationStatus.textContent = '';
+  if (!canOpenSettings) {
+    locationUrl.focus();
+    locationUrl.select();
+    return;
+  }
   openSettings.disabled = true;
   let opened = false;
   try { opened = (await requestExtension('OPEN_EXTENSION_SETTINGS'))?.opened === true; } catch {}
-  element('extension-open-error').hidden = opened;
   openSettings.disabled = false;
+  if (!opened) {
+    locationUrl.focus();
+    locationUrl.select();
+  }
+});
+
+element('copy-extension-location').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(locationUrl.value);
+    locationStatus.textContent = '已複製 Chrome 詳細資料網址。';
+  } catch {
+    locationUrl.focus();
+    locationUrl.select();
+    locationStatus.textContent = '網址已選取。請按 Ctrl+C 複製。';
+  }
 });
 
 function focusSection(section) {

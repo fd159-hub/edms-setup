@@ -20,6 +20,11 @@ button { margin-top: .5rem; padding: .55rem 1rem; min-height: 44px; border: 0; b
 button:disabled { opacity: .8; cursor: wait; }
 .extension-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; }
 .extension-actions button { margin: 0; }
+.extension-location { margin-top: .8rem; padding: .75rem 1rem; border-left: .25rem solid #679679; background: #edf5ee; }
+.location-address { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .6rem; align-items: center; }
+.location-address label { grid-column: 1 / -1; font-weight: 650; }
+.location-address input { width: 100%; box-sizing: border-box; min-height: 44px; padding: .45rem .55rem; border: 1px solid #90a49a; border-radius: .35rem; color: inherit; background: white; font: inherit; }
+.location-address button { margin: 0; }
 .extension-update { padding: .5rem .75rem; border-left: .25rem solid #ad6900; background: #fff4d9; color: #62400b; }
 #mail-account { width: 100%; height: 3.25rem; border: 0; }
 :focus-visible { outline: 3px solid #ad6900; outline-offset: 3px; }
