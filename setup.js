@@ -10,14 +10,18 @@ function setStatus(id, text, ready = false) {
   label.classList.toggle('ready', ready);
 }
 
-function showInstall(kind, needed, url) {
-  const link = element(kind + '-install');
+function configureStoreLink() {
   let address;
-  try { address = new URL(url); } catch {}
-  const available = address?.protocol === 'https:' && !address.username && !address.password;
-  if (available) link.href = address.href;
-  link.hidden = !needed || !available;
-  element(kind + '-fallback').hidden = !needed || available;
+  try { address = new URL(config.extensionInstallUrl); } catch {}
+  if (address?.origin !== 'https://chromewebstore.google.com' ||
+      address.username || address.password ||
+      !address.pathname.startsWith('/detail/') ||
+      address.pathname.split('/').filter(Boolean).at(-1) !== config.extensionId) return;
+
+  const link = element('store-install');
+  link.href = address.href;
+  link.hidden = false;
+  element('store-unavailable').hidden = true;
 }
 
 function showUnavailable() {
@@ -25,21 +29,21 @@ function showUnavailable() {
   setStatus('office-status', '請先安裝或更新擴充功能。');
   setStatus('profile-status', '請先安裝或更新擴充功能。');
   setStatus('mail-status', '請先安裝或更新擴充功能。');
-  showInstall('extension', true, config.extensionInstallUrl);
-  showInstall('office', false, config.officeInstallUrl);
+  element('extension-fallback').hidden = false;
+  element('office-fallback').hidden = true;
   element('summary').textContent = '請在電腦版 Chrome 安裝或更新助手後，再按「重新檢查」。';
 }
 
 function showStatus(data) {
   const { office } = data;
   setStatus('extension-status', '已連線 · ' + data.extensionVersion, true);
-  showInstall('extension', false, config.extensionInstallUrl);
+  element('extension-fallback').hidden = true;
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
   const officeDetails = apps.length ? '已偵測 ' + apps.join('、') : '未偵測桌面版 Word 或 Excel';
   setStatus('office-status', office.connected
     ? '已連線' + (office.version ? ' · ' + office.version : '') + ' · ' + officeDetails
     : '目前無法連線。需要轉檔時請安裝或檢查本機助手。', office.connected);
-  showInstall('office', !office.connected, config.officeInstallUrl);
+  element('office-fallback').hidden = office.connected;
   setStatus('profile-status', data.configured === true ? '已儲存處室設定'
     : data.configured === false ? '尚未儲存處室設定' : '目前無法讀取設定', data.configured === true);
   const mailText = {
@@ -79,5 +83,6 @@ async function checkStatus() {
   }
 }
 
+configureStoreLink();
 checkButton.addEventListener('click', checkStatus);
 checkStatus();

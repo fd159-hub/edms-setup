@@ -1,8 +1,7 @@
 'use strict';
 
-// 安裝連結確認公開範圍後再填入完整 HTTPS 網址。空值會顯示校內安裝指引。
+// 商店項目上架並核對擴充功能 ID 後，再填入完整的 Chrome Web Store 網址。
 globalThis.EDMS_SETUP = Object.freeze({
   extensionId: 'khnbjjboblbbiphjdhmnlafickljoohc',
   extensionInstallUrl: '',
-  officeInstallUrl: '',
 });

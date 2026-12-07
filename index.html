@@ -22,21 +22,12 @@
     <section aria-labelledby="extension-title">
       <h2 id="extension-title">Chrome 擴充功能</h2>
       <p id="extension-status">等待檢查</p>
-      <a id="extension-install" hidden target="_blank" rel="noopener">安裝或更新擴充功能</a>
-      <div id="extension-fallback" hidden>
-        <p>請向資訊組取得 1.0.79 以上的校內安裝包。</p>
-        <ol>
-          <li>首次安裝時，在 Chrome 網址列輸入 <code>chrome://extensions</code>，開啟「開發人員模式」，按「載入未封裝項目」，選擇解壓縮後的 <code>extension</code> 資料夾。</li>
-          <li>已有舊版時，依安裝包說明更新原載入資料夾，在擴充功能管理頁按「重新載入」。</li>
-          <li>回到本頁按「重新檢查」。</li>
-        </ol>
-      </div>
+      <p id="extension-fallback" hidden><a href="#install-guide">前往安裝與更新步驟</a></p>
     </section>
     <section aria-labelledby="office-title">
       <h2 id="office-title">Office 轉檔助手</h2>
       <p id="office-status">等待檢查</p>
-      <a id="office-install" hidden target="_blank" rel="noopener">下載轉檔助手</a>
-      <p id="office-fallback" hidden>請執行校內安裝包中的 FdesOfficePdfSetup.exe。裝好後回到本頁按「重新檢查」。</p>
+      <p id="office-fallback" hidden>請執行<a href="#install-guide">校內安裝包</a>中的 <code>FdesOfficePdfSetup.exe</code>，完成後再按「重新檢查」。</p>
     </section>
     <section aria-labelledby="profile-title">
       <h2 id="profile-title">處室與公告設定</h2>
@@ -47,6 +38,35 @@
       <h2 id="mail-title">Gmail 寄送授權</h2>
       <p id="mail-status">等待檢查</p>
       <p>需要寄信時，在助手的「環境設定」按「連結 Google 帳號」。</p>
+    </section>
+    <section id="install-guide" aria-labelledby="install-title">
+      <h2 id="install-title">安裝與更新</h2>
+      <p><a href="https://drive.google.com/file/d/1EPHWS76df2LT54G8v5cNG5DmyXPX-7O1/view?usp=drivesdk" target="_blank" rel="noopener">開啟校內安裝包下載（1.0.79 ZIP）</a></p>
+      <p>請使用復旦校內 Google 帳號開啟，並在 Google Drive 按「下載」。</p>
+      <p id="store-unavailable">Chrome Web Store 目前沒有可用的安裝連結，請使用校內安裝包。</p>
+      <p><a id="store-install" hidden target="_blank" rel="noopener">從 Chrome Web Store 安裝擴充功能</a></p>
+
+      <h3>首次安裝</h3>
+      <ol>
+        <li>下載 ZIP，完整解壓縮至固定資料夾，例如「文件」內的「復旦公文與公告助手」。</li>
+        <li>用日常辦公的 Chrome 個人資料開啟 <code>chrome://extensions</code>，啟用「開發人員模式」，按「載入未封裝項目」，選擇含有 <code>manifest.json</code> 的 <code>extension</code> 資料夾。</li>
+        <li>使用同一個 Windows 帳號執行 <code>FdesOfficePdfSetup.exe</code>。需要轉換 Word 或 Excel 附件時，電腦也須安裝並啟用對應的桌面版 Office。</li>
+        <li>回到本頁按「重新檢查」，確認擴充功能及轉檔助手已連線。再點 Chrome 工具列的公文助手圖示，到「環境設定」設定處室。需要寄信時再連結自己的 Google 帳號。</li>
+      </ol>
+
+      <h3>已有校內固定 ID 版</h3>
+      <ol>
+        <li>先保留尚未存檔的公告及公文作業，確認原擴充功能的載入資料夾。可先匯出自己的環境設定備份。</li>
+        <li>依安裝包說明覆蓋原載入資料夾的檔案，保留原擴充功能及相同的 Chrome 個人資料。</li>
+        <li>在 <code>chrome://extensions</code> 對公文助手按「重新載入」，再回本頁檢查。已能連線到 Office 轉檔助手 1.2.0 的電腦可略過安裝轉檔助手。</li>
+      </ol>
+
+      <h3>安裝注意事項</h3>
+      <ul>
+        <li>保留原解壓縮資料夾。移動或刪除資料夾會讓未封裝的擴充功能無法載入。</li>
+        <li>校內安裝程式目前沒有程式碼簽章。如果 Windows 阻擋執行，請將畫面交由資訊組確認。</li>
+        <li>「已儲存處室設定」及「已儲存 Gmail 帳號連結」只顯示本機設定狀態。「已偵測 Word、Excel」也只表示找到桌面程式。首次上線前請用測試附件試轉，寄信測試請只寄自己。</li>
+      </ul>
     </section>
     <noscript>請啟用 JavaScript，才能檢查安裝狀態。</noscript>
   </main>
