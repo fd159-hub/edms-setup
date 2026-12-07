@@ -4,6 +4,17 @@ const config = globalThis.EDMS_SETUP;
 const element = id => document.getElementById(id);
 const checkButton = element('check');
 const statusIds = ['extension-status', 'office-status', 'profile-status', 'mail-status'];
+const openSettings = element('open-extension-settings');
+const mailAccount = element('mail-account');
+
+function requestExtension(type) {
+  return new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage(config.extensionId, { type }, response => {
+      if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+      else resolve(response);
+    });
+  });
+}
 
 function setStatus(id, text, state = 'unknown') {
   const label = element(id);
@@ -17,7 +28,6 @@ function showUnavailable() {
   setStatus('office-status', '請先安裝或更新擴充功能。');
   setStatus('profile-status', '請先安裝或更新擴充功能。');
   setStatus('mail-status', '請先安裝或更新擴充功能。');
-  element('extension-fallback').hidden = false;
   element('office-fallback').hidden = true;
   element('summary').textContent = '請在電腦版 Chrome 安裝或更新助手後，再按「重新檢查」。';
 }
@@ -25,7 +35,7 @@ function showUnavailable() {
 function showStatus(data) {
   const { office } = data;
   setStatus('extension-status', '已連線 · ' + data.extensionVersion, 'ready');
-  element('extension-fallback').hidden = true;
+  openSettings.hidden = data.setupDetails !== true;
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
   const officeDetails = apps.length ? '已偵測 ' + apps.join('、') : '未偵測桌面版 Word 或 Excel';
   setStatus('office-status', office.connected
@@ -43,6 +53,11 @@ function showStatus(data) {
   };
   const [message, state] = Object.hasOwn(mailText, data.gmail) ? mailText[data.gmail] : mailText.unknown;
   setStatus('mail-status', message, state);
+  if (state === 'ready' && data.setupDetails === true) {
+    mailAccount.src = 'chrome-extension://' + config.extensionId + '/setup-account.html';
+    mailAccount.hidden = false;
+  }
+  element('mail-account-update').hidden = state !== 'ready' || data.setupDetails === true;
   element('summary').textContent = '檢查完成。請依各項結果完成需要的設定。';
 }
 
@@ -51,16 +66,16 @@ async function checkStatus() {
   checkButton.disabled = true;
   element('summary').textContent = '正在檢查本機助手…';
   for (const id of statusIds) setStatus(id, '檢查中…', 'pending');
+  openSettings.hidden = true;
+  element('extension-open-error').hidden = true;
+  mailAccount.hidden = true;
+  mailAccount.removeAttribute('src');
+  element('mail-account-update').hidden = true;
   let timer;
   try {
     if (typeof globalThis.chrome?.runtime?.sendMessage !== 'function') throw new Error();
     const data = await Promise.race([
-      new Promise((resolve, reject) => {
-        chrome.runtime.sendMessage(config.extensionId, { type: 'GET_SETUP_STATUS' }, response => {
-          if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
-          else resolve(response);
-        });
-      }),
+      requestExtension('GET_SETUP_STATUS'),
       new Promise((_, reject) => { timer = setTimeout(reject, 8000); }),
     ]);
     if (data?.schema !== 1 || typeof data.extensionVersion !== 'string' ||
@@ -73,6 +88,14 @@ async function checkStatus() {
     checkButton.disabled = false;
   }
 }
+
+openSettings.addEventListener('click', async () => {
+  openSettings.disabled = true;
+  let opened = false;
+  try { opened = (await requestExtension('OPEN_EXTENSION_SETTINGS'))?.opened === true; } catch {}
+  element('extension-open-error').hidden = opened;
+  openSettings.disabled = false;
+});
 
 checkButton.addEventListener('click', checkStatus);
 checkStatus();
