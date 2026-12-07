@@ -20,4 +20,15 @@ button { margin-top: .5rem; padding: .55rem 1rem; min-height: 44px; border: 0; b
 button:disabled { opacity: .8; cursor: wait; }
 :focus-visible { outline: 3px solid #ad6900; outline-offset: 3px; }
 #summary { min-height: 1.6em; }
-.ready { color: #1d633e; font-weight: 650; }
+.status-line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .55rem; align-items: start; }
+.status-icon { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-top: .05rem; border-radius: 50%; background: #ecefec; color: #4a554e; font-family: "Segoe UI Symbol", "Segoe UI", sans-serif; font-size: 1rem; font-weight: 700; line-height: 1; }
+.status-icon::before { content: "–"; }
+.status-line[data-state="ready"] { color: #1d633e; font-weight: 650; }
+[data-state="ready"] > .status-icon { background: #ddf2e3; color: #1d633e; }
+[data-state="ready"] > .status-icon::before { content: "✓"; }
+[data-state="missing"] > .status-icon { background: #fbe4e2; color: #9b2625; }
+[data-state="missing"] > .status-icon::before { content: "×"; }
+[data-state="pending"] > .status-icon::before { content: "…"; }
+@media (forced-colors: active) {
+  .status-icon { outline: 1px solid CanvasText; }
+}

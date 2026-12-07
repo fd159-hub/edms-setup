@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>復旦公文與公告助手｜啟用</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261207">
   <script src="config.js" defer></script>
-  <script src="setup.js" defer></script>
+  <script src="setup.js?v=20261207" defer></script>
 </head>
 <body>
   <main>
@@ -21,22 +21,22 @@
 
     <section aria-labelledby="extension-title">
       <h2 id="extension-title">Chrome 擴充功能</h2>
-      <p id="extension-status">等待檢查</p>
+      <p id="extension-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
       <p id="extension-fallback" hidden><a href="#install-guide">前往安裝與更新步驟</a></p>
     </section>
     <section aria-labelledby="office-title">
       <h2 id="office-title">Office 轉檔助手</h2>
-      <p id="office-status">等待檢查</p>
+      <p id="office-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
       <p id="office-fallback" hidden>請執行<a href="#install-guide">校內安裝包</a>中的 <code>FdesOfficePdfSetup.exe</code>，完成後再按「重新檢查」。</p>
     </section>
     <section aria-labelledby="profile-title">
       <h2 id="profile-title">處室與公告設定</h2>
-      <p id="profile-status">等待檢查</p>
+      <p id="profile-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
       <p>點選 Chrome 工具列的公文助手圖示，從側欄開啟「環境設定」。</p>
     </section>
     <section aria-labelledby="mail-title">
       <h2 id="mail-title">Gmail 寄送授權</h2>
-      <p id="mail-status">等待檢查</p>
+      <p id="mail-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
       <p>需要寄信時，在助手的「環境設定」按「連結 Google 帳號」。</p>
     </section>
     <section id="install-guide" aria-labelledby="install-title">
