@@ -117,5 +117,32 @@ openSettings.addEventListener('click', async () => {
   openSettings.disabled = false;
 });
 
-checkButton.addEventListener('click', checkStatus);
-checkStatus();
+function focusSection(section) {
+  section.scrollIntoView();
+  section.focus({ preventScroll: true });
+}
+
+// 讓舊版助手從實際載入的固定網址驗證來源，並保留頁內導覽。
+const sectionKey = 'edms-setup-section';
+if (location.search || location.hash) {
+  try { sessionStorage.setItem(sectionKey, location.hash.slice(1)); } catch {}
+  history.replaceState(history.state, '', location.pathname);
+  location.reload();
+} else {
+  try {
+    const sectionId = sessionStorage.getItem(sectionKey);
+    sessionStorage.removeItem(sectionKey);
+    const section = sectionId && element(sectionId);
+    if (section) focusSection(section);
+  } catch {}
+  document.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href^="#"]');
+    const section = link && element(link.getAttribute('href').slice(1));
+    if (!section) return;
+    event.preventDefault();
+    focusSection(section);
+  });
+  checkButton.addEventListener('click', checkStatus);
+  checkStatus();
+}
