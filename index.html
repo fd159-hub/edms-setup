@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>復旦公文與公告助手｜啟用</title>
-  <link rel="stylesheet" href="style.css?v=20261207-8">
+  <link rel="stylesheet" href="style.css?v=20261207-9">
   <script src="config.js" defer></script>
-  <script src="setup.js?v=20261207-8" defer></script>
+  <script src="setup.js?v=20261207-9" defer></script>
 </head>
 <body>
   <main>
@@ -21,15 +21,16 @@
 
     <section aria-labelledby="extension-title">
       <h2 id="extension-title">Chrome 擴充功能</h2>
-      <p id="extension-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
+      <div class="extension-status-row">
+        <p id="extension-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
+        <button id="open-extension-settings" type="button" aria-describedby="extension-settings-result" hidden>開啟 Chrome 詳細資料</button>
+      </div>
+      <p id="extension-settings-result" role="status"></p>
+      <p id="extension-settings-fallback" hidden>請在同一個 Chrome 的網址列輸入 <code id="extension-settings-url"></code>。</p>
       <div id="extension-update" class="extension-update" hidden>
         <p id="extension-update-message" role="status"></p>
         <p><strong>新版檔案要覆蓋到哪裡？</strong> Chrome 詳細資料的「來源」會顯示目前載入的資料夾。請把新版 ZIP 裡 <code>extension</code> 的內容覆蓋到該資料夾，再重新載入擴充功能。</p>
-        <p class="update-actions">
-          <button id="open-extension-settings" type="button" hidden>開啟 Chrome 詳細資料</button>
-          <a href="#current-package">前往校內下載</a>
-        </p>
-        <p id="extension-settings-fallback" hidden>請在同一個 Chrome 的網址列輸入 <code id="extension-settings-url"></code>。</p>
+        <p><a href="#current-package">前往校內下載</a></p>
       </div>
     </section>
     <section aria-labelledby="office-title">

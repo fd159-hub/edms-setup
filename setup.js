@@ -8,6 +8,7 @@ const openSettings = element('open-extension-settings');
 const mailAccount = element('mail-account');
 const updateNotice = element('extension-update');
 const settingsFallback = element('extension-settings-fallback');
+const settingsResult = element('extension-settings-result');
 element('extension-settings-url').textContent = 'chrome://extensions/?id=' + config.extensionId;
 
 function isOlderVersion(installed, available) {
@@ -50,12 +51,12 @@ function showUnavailable() {
 function showStatus(data) {
   const { office } = data;
   setStatus('extension-status', '已連線 · ' + data.extensionVersion, 'ready');
+  openSettings.hidden = data.setupDetails !== true;
   const available = element('current-package')?.dataset.version;
   if (updateNotice && isOlderVersion(data.extensionVersion, available)) {
     element('extension-update-message').textContent =
       '有新版可更新 · 目前 ' + data.extensionVersion + '，校內最新版 ' + available;
     updateNotice.hidden = false;
-    openSettings.hidden = data.setupDetails !== true;
     settingsFallback.hidden = data.setupDetails === true;
   }
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
@@ -91,6 +92,7 @@ async function checkStatus() {
   if (updateNotice) updateNotice.hidden = true;
   openSettings.hidden = true;
   settingsFallback.hidden = true;
+  settingsResult.textContent = '';
   mailAccount.hidden = true;
   mailAccount.removeAttribute('src');
   element('mail-account-update').hidden = true;
@@ -118,6 +120,7 @@ openSettings.addEventListener('click', async () => {
   try { opened = (await requestExtension('OPEN_EXTENSION_SETTINGS'))?.opened === true; } catch {}
   openSettings.disabled = false;
   settingsFallback.hidden = opened;
+  settingsResult.textContent = opened ? '已開啟 Chrome 詳細資料。請查看「來源」欄位。' : '未能開啟 Chrome 詳細資料。';
 });
 
 function focusSection(section) {
