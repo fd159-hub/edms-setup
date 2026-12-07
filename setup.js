@@ -60,7 +60,12 @@ async function checkStatus() {
   try {
     if (typeof globalThis.chrome?.runtime?.sendMessage !== 'function') throw new Error();
     const data = await Promise.race([
-      chrome.runtime.sendMessage(config.extensionId, { type: 'GET_SETUP_STATUS' }),
+      new Promise((resolve, reject) => {
+        chrome.runtime.sendMessage(config.extensionId, { type: 'GET_SETUP_STATUS' }, response => {
+          if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+          else resolve(response);
+        });
+      }),
       new Promise((_, reject) => { timer = setTimeout(reject, 8000); }),
     ]);
     if (data?.schema !== 1 || typeof data.extensionVersion !== 'string' ||
