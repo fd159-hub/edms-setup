@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>復旦公文與公告助手｜啟用</title>
-  <link rel="stylesheet" href="style.css?v=20261207-6">
+  <link rel="stylesheet" href="style.css?v=20261207-7">
   <script src="config.js" defer></script>
-  <script src="setup.js?v=20261207-6" defer></script>
+  <script src="setup.js?v=20261207-7" defer></script>
 </head>
 <body>
   <main>
@@ -36,6 +36,26 @@
           <button id="copy-extension-location" type="button">複製網址</button>
         </div>
         <p id="extension-location-status" role="status"></p>
+      </div>
+      <div class="path-record">
+        <div id="saved-install-location" hidden>
+          <p><strong>已記錄的安裝資料夾</strong></p>
+          <code id="saved-install-path"></code>
+          <button id="copy-install-path" type="button">複製路徑</button>
+        </div>
+        <details id="edit-install-location">
+          <summary>記錄這台電腦的安裝資料夾</summary>
+          <p>複製 Chrome「來源」下方顯示的路徑，或點該連結開啟檔案總管，再複製檔案總管網址列的路徑。紀錄存於這個 Chrome 個人資料。</p>
+          <form id="install-location-form">
+            <label for="install-path-input">安裝資料夾路徑</label>
+            <input id="install-path-input" type="text" maxlength="4096" autocomplete="off" spellcheck="false" required>
+            <div class="extension-actions">
+              <button type="submit">儲存路徑</button>
+              <button id="remove-install-path" type="button" hidden>移除紀錄</button>
+            </div>
+          </form>
+        </details>
+        <p id="install-path-status" role="status"></p>
       </div>
     </section>
     <section aria-labelledby="office-title">

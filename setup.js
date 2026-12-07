@@ -143,6 +143,80 @@ element('copy-extension-location').addEventListener('click', async () => {
   }
 });
 
+const installPathKey = 'fdes.edms-setup.install-path';
+const pathInput = element('install-path-input');
+const pathStatus = element('install-path-status');
+let savedPath = '';
+
+function normalizeInstallPath(input) {
+  let path = input.trim().replace(/^"(.*)"$/u, '$1');
+  if (/^file:\/\//iu.test(path)) {
+    try {
+      const url = new URL(path);
+      if (url.search || url.hash) return '';
+      const pathname = decodeURIComponent(url.pathname);
+      path = url.hostname ? '//' + url.hostname + pathname : pathname.replace(/^\/([a-z]:)/iu, '$1');
+    } catch {
+      return '';
+    }
+  }
+  path = path.replaceAll('/', '\\');
+  const windowsDirectory = /^(?:[a-z]:\\|\\\\[^\\<>:"|?*\p{Cc}]+\\[^\\<>:"|?*\p{Cc}]+)(?:[^<>:"|?*\p{Cc}])*$/iu;
+  return windowsDirectory.test(path) ? path : '';
+}
+
+function showInstallPath() {
+  element('saved-install-location').hidden = !savedPath;
+  element('saved-install-path').textContent = savedPath;
+  element('remove-install-path').hidden = !savedPath;
+  pathInput.value = savedPath;
+}
+
+try { savedPath = normalizeInstallPath(localStorage.getItem(installPathKey) ?? ''); } catch {}
+showInstallPath();
+
+element('install-location-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const path = normalizeInstallPath(pathInput.value);
+  if (!path) {
+    pathStatus.textContent = '請貼上完整的 Windows 資料夾路徑，例如 D:\\公文助手\\extension。';
+    pathInput.focus();
+    return;
+  }
+  savedPath = path;
+  showInstallPath();
+  try {
+    localStorage.setItem(installPathKey, savedPath);
+    pathStatus.textContent = '已儲存安裝資料夾。';
+  } catch {
+    pathStatus.textContent = '瀏覽器無法儲存。這筆路徑目前只顯示在這個分頁。';
+  }
+});
+
+element('remove-install-path').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(installPathKey);
+    pathStatus.textContent = '已移除安裝資料夾紀錄。';
+  } catch {
+    pathStatus.textContent = '已清除畫面上的路徑，但無法存取瀏覽器紀錄。';
+  }
+  savedPath = '';
+  showInstallPath();
+  pathInput.focus();
+});
+
+element('copy-install-path').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(savedPath);
+    pathStatus.textContent = '已複製安裝資料夾路徑。';
+  } catch {
+    element('edit-install-location').open = true;
+    pathInput.focus();
+    pathInput.select();
+    pathStatus.textContent = '路徑已選取。請按 Ctrl+C 複製。';
+  }
+});
+
 function focusSection(section) {
   section.scrollIntoView();
   section.focus({ preventScroll: true });
