@@ -6,6 +6,19 @@ const checkButton = element('check');
 const statusIds = ['extension-status', 'office-status', 'profile-status', 'mail-status'];
 const openSettings = element('open-extension-settings');
 const mailAccount = element('mail-account');
+const updateNotice = element('extension-update');
+
+function isOlderVersion(installed, available) {
+  const versionPattern = /^\d{1,5}(?:\.\d{1,5}){0,3}$/u;
+  if (!versionPattern.test(installed) || !versionPattern.test(available)) return false;
+  const current = installed.split('.').map(Number);
+  const latest = available.split('.').map(Number);
+  for (let i = 0; i < 4; i++) {
+    const difference = (current[i] ?? 0) - (latest[i] ?? 0);
+    if (difference !== 0) return difference < 0;
+  }
+  return false;
+}
 
 function requestExtension(type) {
   return new Promise((resolve, reject) => {
@@ -35,6 +48,12 @@ function showUnavailable() {
 function showStatus(data) {
   const { office } = data;
   setStatus('extension-status', '已連線 · ' + data.extensionVersion, 'ready');
+  const available = element('current-package')?.dataset.version;
+  if (updateNotice && isOlderVersion(data.extensionVersion, available)) {
+    element('extension-update-message').textContent =
+      '有新版可更新 · 目前 ' + data.extensionVersion + '，校內最新版 ' + available;
+    updateNotice.hidden = false;
+  }
   openSettings.hidden = data.setupDetails !== true;
   const apps = [office.word && 'Word', office.excel && 'Excel'].filter(Boolean);
   const officeDetails = apps.length ? '已偵測 ' + apps.join('、') : '未偵測桌面版 Word 或 Excel';
@@ -66,6 +85,7 @@ async function checkStatus() {
   checkButton.disabled = true;
   element('summary').textContent = '正在檢查本機助手…';
   for (const id of statusIds) setStatus(id, '檢查中…', 'pending');
+  if (updateNotice) updateNotice.hidden = true;
   openSettings.hidden = true;
   element('extension-open-error').hidden = true;
   mailAccount.hidden = true;

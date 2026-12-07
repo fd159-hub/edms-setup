@@ -6,9 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>復旦公文與公告助手｜啟用</title>
-  <link rel="stylesheet" href="style.css?v=20261207-2">
+  <link rel="stylesheet" href="style.css?v=20261207-3">
   <script src="config.js" defer></script>
-  <script src="setup.js?v=20261207-2" defer></script>
+  <script src="setup.js?v=20261207-3" defer></script>
 </head>
 <body>
   <main>
@@ -22,6 +22,7 @@
     <section aria-labelledby="extension-title">
       <h2 id="extension-title">Chrome 擴充功能</h2>
       <p id="extension-status" class="status-line" data-state="pending"><span class="status-icon" aria-hidden="true"></span><span class="status-text">等待檢查</span></p>
+      <p id="extension-update" class="extension-update" role="status" hidden><strong id="extension-update-message"></strong> <a href="#current-package">前往校內下載</a></p>
       <p class="extension-actions">
         <a href="#install-guide">安裝包與安裝位置</a>
         <button id="open-extension-settings" type="button" hidden>開啟 Chrome 管理頁</button>
@@ -47,7 +48,7 @@
     </section>
     <section id="install-guide" aria-labelledby="install-title">
       <h2 id="install-title">校內手動安裝與更新</h2>
-      <p><a href="https://drive.google.com/file/d/1sDzUc_eraBSUHWGAdwi6tA5-MyP5X_NC/view?usp=drivesdk" target="_blank" rel="noopener">開啟校內安裝包下載（1.0.80 ZIP）</a></p>
+      <p><a id="current-package" data-version="1.0.80" href="https://drive.google.com/file/d/1sDzUc_eraBSUHWGAdwi6tA5-MyP5X_NC/view?usp=drivesdk" target="_blank" rel="noopener">開啟校內安裝包下載（1.0.80 ZIP）</a></p>
       <p>請使用復旦校內 Google 帳號開啟，並在 Google Drive 按「下載」。</p>
       <p>已安裝的助手可從上方「開啟 Chrome 管理頁」查看載入來源與資料夾位置。</p>
 
