@@ -10,20 +10,6 @@ function setStatus(id, text, ready = false) {
   label.classList.toggle('ready', ready);
 }
 
-function configureStoreLink() {
-  let address;
-  try { address = new URL(config.extensionInstallUrl); } catch {}
-  if (address?.origin !== 'https://chromewebstore.google.com' ||
-      address.username || address.password ||
-      !address.pathname.startsWith('/detail/') ||
-      address.pathname.split('/').filter(Boolean).at(-1) !== config.extensionId) return;
-
-  const link = element('store-install');
-  link.href = address.href;
-  link.hidden = false;
-  element('store-unavailable').hidden = true;
-}
-
 function showUnavailable() {
   setStatus('extension-status', '未偵測到相容的擴充功能，或目前的瀏覽器無法連線。');
   setStatus('office-status', '請先安裝或更新擴充功能。');
@@ -83,6 +69,5 @@ async function checkStatus() {
   }
 }
 
-configureStoreLink();
 checkButton.addEventListener('click', checkStatus);
 checkStatus();
