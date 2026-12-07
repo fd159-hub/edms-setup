@@ -14,7 +14,7 @@
   <main>
     <header>
       <h1>復旦公文與公告助手</h1>
-      <p>檢查這台電腦的安裝狀態，再到助手側欄完成個人設定。</p>
+      <p>請用已安裝公文助手的 Chrome 個人資料開啟本頁。支援啟用檢查的版本為 1.0.79 以上。</p>
       <button id="check" type="button">重新檢查</button>
       <p id="summary" role="status" aria-live="polite"></p>
     </header>
@@ -23,13 +23,20 @@
       <h2 id="extension-title">Chrome 擴充功能</h2>
       <p id="extension-status">等待檢查</p>
       <a id="extension-install" hidden target="_blank" rel="noopener">安裝或更新擴充功能</a>
-      <p id="extension-fallback" hidden>請向資訊組取得校內安裝包。若已安裝，請確認目前使用的是安裝助手的 Chrome 個人資料。</p>
+      <div id="extension-fallback" hidden>
+        <p>請向資訊組取得 1.0.79 以上的校內安裝包。</p>
+        <ol>
+          <li>首次安裝時，在 Chrome 網址列輸入 <code>chrome://extensions</code>，開啟「開發人員模式」，按「載入未封裝項目」，選擇解壓縮後的 <code>extension</code> 資料夾。</li>
+          <li>已有舊版時，依安裝包說明更新原載入資料夾，在擴充功能管理頁按「重新載入」。</li>
+          <li>回到本頁按「重新檢查」。</li>
+        </ol>
+      </div>
     </section>
     <section aria-labelledby="office-title">
       <h2 id="office-title">Office 轉檔助手</h2>
       <p id="office-status">等待檢查</p>
       <a id="office-install" hidden target="_blank" rel="noopener">下載轉檔助手</a>
-      <p id="office-fallback" hidden>請使用校內安裝包中的「安裝轉檔助手.cmd」。裝好後回到本頁按「重新檢查」。</p>
+      <p id="office-fallback" hidden>請執行校內安裝包中的 FdesOfficePdfSetup.exe。裝好後回到本頁按「重新檢查」。</p>
     </section>
     <section aria-labelledby="profile-title">
       <h2 id="profile-title">處室與公告設定</h2>
