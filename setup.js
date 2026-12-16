@@ -130,6 +130,47 @@ function focusSection(section) {
   section.focus({ preventScroll: true });
 }
 
+// 各工具只回報自身版本，未收到回應時無法區分舊版、停用或未安裝。
+function watchVersion(id) {
+  const card=element(id)
+  const block=card?.querySelector('.version-check')
+  if(!block)return
+  const latest=block.dataset.latest
+  const minimum=block.dataset.minimum
+  const link=card.querySelector('.download a')
+  const details=block.querySelector('.show-settings')
+  const versions=new Set()
+  let timer
+  function show(state, info, action, hint=''){
+    block.dataset.state=state
+    block.querySelector('strong').textContent=info
+    block.querySelector('.installed').textContent=[...versions].join('、')||'—'
+    block.querySelector('.version-hint').textContent=hint
+    details.hidden=versions.size!==1
+    link.textContent=action+'　↓　v'+latest
+  }
+  card.addEventListener('fdes-version',event=>{
+    const v=event.detail
+    if(typeof v!=='string'||!/^\d{1,5}(?:\.\d{1,5}){0,3}$/.test(v))return
+    clearTimeout(timer)
+    versions.add(v)
+    if(versions.size>1)show('error','偵測到多個版本','下載安裝包','請至 chrome://extensions/ 確認重複安裝。')
+    else if(isOlderVersion(v,latest))show('update','有新版本','下載更新')
+    else if(isOlderVersion(latest,v))show('ahead','本機版本較新','下載網站版本','建議保留目前版本，無須降版。')
+    else show('ready','已是最新版','重新下載')
+  })
+  function check(){
+    clearTimeout(timer)
+    versions.clear()
+    block.querySelector('.settings-tip').hidden=true
+    show('pending','正在檢查…','下載安裝包')
+    timer=setTimeout(()=>show('missing','未偵測到','下載安裝包',
+      '可能未安裝、停用或版本較舊。從 v'+minimum+' 起支援偵測，更新後請重新整理本頁。'),1400)
+    card.dispatchEvent(new Event('fdes-check'))
+  }
+  block.querySelector('.retry').addEventListener('click',check)
+  check()
+}
 // 讓舊版助手從實際載入的固定網址驗證來源，並保留頁內導覽。
 const sectionKey = 'edms-setup-section';
 if (location.search || location.hash) {
@@ -152,5 +193,7 @@ if (location.search || location.hash) {
     focusSection(section);
   });
   checkButton.addEventListener('click', checkStatus);
+  for(const id of ['library','calendar'])watchVersion(id)
+  element('check-all')?.addEventListener('click',()=>location.reload())
   checkStatus();
 }
