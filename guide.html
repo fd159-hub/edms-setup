@@ -5,6 +5,10 @@ html{scrollbar-gutter:stable;background:#f3f6f8;color:#19314b;font:16px/1.7 "Seg
 </style><a href="index.html">← 返回下載中心</a><h1>安裝與檔案校驗</h1>
 <nav><a href="#install">第一次安裝與更新</a><a href="#edms">公文助手設定</a><a href="#files">檔案資訊與 SHA-256</a><a href="#verify">檔案校驗方式</a></nav>
 <section id="install"><h2>第一次安裝與更新</h2><ol><li>下載 ZIP 並完整解壓縮到固定資料夾。公文助手另請參考下方設定。</li><li>在 Chrome 網址列輸入 <code>chrome://extensions/</code>，開啟「開發人員模式」，按「載入未封裝項目」，選取內含 manifest.json 的 <code>extension</code> 資料夾。</li><li>更新時請先儲存工作，備份原資料夾。從「詳細資料」核對載入來源，將新版檔案更新至原路徑，再按「重新載入」並核對版本。</li></ol></section>
+<section><h2>查看已安裝版本</h2>
+<p>自助借還書站 0.7.8、行事曆匯入助手 1.4.0 起支援自動偵測。請用已安裝工具的 Chrome 個人資料開啟線上下載中心。頁面僅取得這兩個工具的版本號，不會取得借閱或行事曆內容。</p>
+<p>若顯示「未偵測到」，請先至 <code>chrome://extensions/</code> 查看是否已安裝並啟用。舊版須先手動更新一次。若 Chrome 提示網站存取權限，請確認是下載中心所在的 fd159-hub.github.io。完成後重新載入擴充功能，再按「重新檢查全部」。</p>
+<p>「下載更新」會取得新版 ZIP，仍須依上方步驟更新。若本機版本較新，建議保留。</p></section>
 <section id="edms"><h2>公文助手安裝及更新步驟</h2>
       <p>請輸入復旦校內信箱，使用 Cloudflare Access 寄送的一次性驗證碼登入。驗證成功後會自動下載 ZIP。</p>
 
@@ -31,7 +35,7 @@ html{scrollbar-gutter:stable;background:#f3f6f8;color:#19314b;font:16px/1.7 "Seg
       </ul>
     </section>
 <section id="files"><h2>檔案資訊與 SHA-256</h2><article><h3>復旦公文與公告助手 · 正式版 v1.0.80</h3><small>復旦公文與公告助手-1.0.80-校內安裝包.zip · 99 KB</small><code>be6b79fcff47a8aaf61d325dce10ed9ff2605039474ef871f884d631b6ebd02f</code></article>
-<article><h3>復旦國小自助借還書站 · 校內版 v0.7.7</h3><small>library-0.7.7.zip · 2393 KB</small><code>d77acfa06508252067ed418e00d54353deba84fc9fd6403dd358ab2651b2126c</code></article>
-<article><h3>復旦國小行事曆匯入助手 · 校內版 v1.3.0</h3><small>calendar-1.3.0.zip · 122 KB</small><code>4aaf3323b3da7b8af6ce38d02ef0275962472f7c4c9f2a5dc4af9f30739a80e5</code></article></section>
+<article><h3>復旦國小自助借還書站 · 校內版 v0.7.8</h3><small>library-0.7.8.zip · 2394 KB</small><code>b8df93f755a5d534688c3d764d4c3ebb0bef03c3a7ff223bea12f717dd4ef96d</code></article>
+<article><h3>復旦國小行事曆匯入助手 · 校內版 v1.4.0</h3><small>calendar-1.4.0.zip · 123 KB</small><code>33ea0f815e078add5453baea219eab949df907120a59bc1442293d4eb806029f</code></article></section>
 <section id="verify"><h2>檔案校驗方式</h2><p>在 Windows PowerShell 將以下路徑換成下載的 ZIP 完整路徑，執行指令。</p><code class="command">Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\安裝包.zip'</code><p>將 Hash 欄位與上方相同工具、相同版本的 64 碼逐字比對，英文字母不分大小寫。若不一致，請停止安裝，重新下載或聯絡資訊組。</p></section>
 <a href="index.html">← 返回下載中心</a></html>
