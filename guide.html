@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安裝與檔案校驗｜復旦國小</title>
+<style>
+html{scrollbar-gutter:stable;background:#f3f6f8;color:#19314b;font:16px/1.7 "Segoe UI","Microsoft JhengHei",sans-serif}body{width:min(900px,93%);margin:28px auto}a{color:#00675e;font-weight:bold}section{background:white;border:1px solid #d9e3ea;border-radius:15px;margin:16px 0;padding:clamp(14px,3vw,26px)}h1{font-size:28px;margin:12px 0}h2{font-size:21px;margin:0 0 10px}h3{margin:14px 0 6px;font-size:17px}li{margin:7px 0}ol,ul{padding-left:24px}code{overflow-wrap:anywhere}article{border-top:1px solid #d9e3ea;padding-bottom:8px}article code,.command{background:#eff5f6;display:block;padding:10px;border-radius:7px;font-size:14px}small{color:#486375}nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style><a href="index.html">← 返回下載中心</a><h1>安裝與檔案校驗</h1>
+<nav><a href="#install">第一次安裝與更新</a><a href="#edms">公文助手設定</a><a href="#files">檔案資訊與 SHA-256</a><a href="#verify">檔案校驗方式</a></nav>
+<section id="install"><h2>第一次安裝與更新</h2><ol><li>下載 ZIP 並完整解壓縮到固定資料夾。公文助手另請參考下方設定。</li><li>在 Chrome 網址列輸入 <code>chrome://extensions/</code>，開啟「開發人員模式」，按「載入未封裝項目」，選取內含 manifest.json 的 <code>extension</code> 資料夾。</li><li>更新時請先儲存工作，備份原資料夾。從「詳細資料」核對載入來源，將新版檔案更新至原路徑，再按「重新載入」並核對版本。</li></ol></section>
+<section id="edms"><h2>公文助手安裝及更新步驟</h2>
+      <p>請輸入復旦校內信箱，使用 Cloudflare Access 寄送的一次性驗證碼登入。驗證成功後會自動下載 ZIP。</p>
+
+      <h3>首次安裝</h3>
+      <ol>
+        <li>下載 ZIP，完整解壓縮至固定資料夾，例如「文件」內的「復旦公文與公告助手」。</li>
+        <li>用日常辦公的 Chrome 個人資料開啟 <code>chrome://extensions</code>，啟用「開發人員模式」，按「載入未封裝項目」，選擇含有 <code>manifest.json</code> 的 <code>extension</code> 資料夾。</li>
+        <li>使用同一個 Windows 帳號執行 <code>FdesOfficePdfSetup.exe</code>。需要轉換 Word 或 Excel 附件時，電腦也須安裝並啟用對應的桌面版 Office。</li>
+        <li>回到下載中心按「重新檢查」，確認擴充功能及轉檔助手已連線。再點 Chrome 工具列的公文助手圖示，到「環境設定」設定處室。需要寄信時再連結自己的 Google 帳號。</li>
+      </ol>
+
+      <h3>已有校內固定 ID 版</h3>
+      <ol>
+        <li>先保留尚未存檔的公告及公文作業。在 Chrome 擴充功能的「詳細資料」查看「來源」，確認原載入資料夾。可先匯出自己的環境設定備份。</li>
+        <li>依安裝包說明覆蓋原載入資料夾的檔案，保留原擴充功能及相同的 Chrome 個人資料。</li>
+        <li>在 <code>chrome://extensions</code> 對公文助手按「重新載入」，再回下載中心檢查。已能連線到 Office 轉檔助手 1.2.0 的電腦可略過安裝轉檔助手。</li>
+      </ol>
+
+      <h3>安裝注意事項</h3>
+      <ul>
+        <li>保留原解壓縮資料夾。移動或刪除資料夾會讓未封裝的擴充功能無法載入。</li>
+        <li>校內安裝程式目前沒有程式碼簽章。如果 Windows 阻擋執行，請將畫面交由資訊組確認。</li>
+        <li>「已儲存處室設定」及「已儲存 Gmail 帳號連結」只顯示本機設定狀態。「已偵測 Word、Excel」也只表示找到桌面程式。首次上線前請用測試附件試轉，寄信測試請只寄自己。</li>
+      </ul>
+    </section>
+<section id="files"><h2>檔案資訊與 SHA-256</h2><article><h3>復旦公文與公告助手 · 正式版 v1.0.80</h3><small>復旦公文與公告助手-1.0.80-校內安裝包.zip · 99 KB</small><code>be6b79fcff47a8aaf61d325dce10ed9ff2605039474ef871f884d631b6ebd02f</code></article>
+<article><h3>復旦國小自助借還書站 · 校內版 v0.7.7</h3><small>library-0.7.7.zip · 2393 KB</small><code>d77acfa06508252067ed418e00d54353deba84fc9fd6403dd358ab2651b2126c</code></article>
+<article><h3>復旦國小行事曆匯入助手 · 校內版 v1.3.0</h3><small>calendar-1.3.0.zip · 122 KB</small><code>4aaf3323b3da7b8af6ce38d02ef0275962472f7c4c9f2a5dc4af9f30739a80e5</code></article></section>
+<section id="verify"><h2>檔案校驗方式</h2><p>在 Windows PowerShell 將以下路徑換成下載的 ZIP 完整路徑，執行指令。</p><code class="command">Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\安裝包.zip'</code><p>將 Hash 欄位與上方相同工具、相同版本的 64 碼逐字比對，英文字母不分大小寫。若不一致，請停止安裝，重新下載或聯絡資訊組。</p></section>
+<a href="index.html">← 返回下載中心</a></html>
