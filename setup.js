@@ -124,6 +124,8 @@ openSettings.addEventListener('click', async () => {
 });
 
 function focusSection(section) {
+  const panel = section.closest('details');
+  if (panel) panel.open = true;
   section.scrollIntoView();
   section.focus({ preventScroll: true });
 }
