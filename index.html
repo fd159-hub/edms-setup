@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>復旦國小｜Chrome 擴充功能下載中心</title>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'sha256-iDZNgzfqsR3T4/JQDbubcTqvpJVF9IGoiCzIW4tjxaE='; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'sha256-15ZPlifZc3g8mnr/isRuJYYiene58i2gXq9jily+tls='; frame-src chrome-extension://khnbjjboblbbiphjdhmnlafickljoohc; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <style>button { margin-top: .5rem; padding: .55rem 1rem; min-height: 44px; border: 0; border-radius: .45rem; background: #ddf2de; color: #153729; font: inherit; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .8; cursor: wait; }
 .extension-update { padding: .5rem .75rem; border-left: .25rem solid #ad6900; background: #fff4d9; color: #62400b; }
@@ -33,6 +33,19 @@ button:disabled { opacity: .8; cursor: wait; }
 header>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px}header span{grid-column:1/-1}header h1{margin:0}.guide-link{color:#fff;padding:7px 13px;border:1px solid #94b7c6;border-radius:8px;text-decoration:none;font-weight:600}.guide-link:hover{background:#ffffff18}
 .history{border-top:1px solid #dce6ed;margin-top:16px;padding-top:14px;font-size:14px;color:#3c526a}.history>h3{font-size:14px;color:#067064}.history article{margin:5px 0}.history article+article{border-top:1px dashed #dce6ed;margin-top:12px;padding-top:12px}.history:not(:has(details[open])) article+article{display:none}.history details{border:0;margin:6px 0 0;padding:0;font-size:14px}.history small{font-weight:400;font-size:13px}.history li+li{margin-top:4px}.history article h3{color:#19314b}.checks{align-items:stretch}
 @media(max-width:650px){header>div{display:block}.guide-link{margin-top:14px;display:inline-block;font-size:14px}}
+/* 並排時共用圖示、標題、說明、按鈕及紀錄五列，換行時兩側一起增高。 */
+@media (min-width:651px){
+  #cards > :is(#library,#calendar),
+  #cards > :is(#library,#calendar) > .info{
+    display:grid;
+    grid-row:span 5;
+    grid-template-rows:subgrid;
+    grid-template-columns:minmax(0,1fr);
+    row-gap:0;
+    align-self:stretch;
+  }
+  #cards > :is(#library,#calendar) .info > p{overflow-wrap:anywhere}
+}
 </style>
 <script src="config.js" defer></script><script src="setup.js?v=20261216-1" defer></script>
 </head><body>
