@@ -5,6 +5,14 @@ html{scrollbar-gutter:stable;background:#f3f6f8;color:#19314b;font:16px/1.7 "Seg
 </style><a href="index.html">← 返回下載中心</a><h1>安裝與檔案校驗</h1>
 <nav><a href="#install">第一次安裝與更新</a><a href="#edms">公文助手設定</a><a href="#files">檔案資訊與 SHA-256</a><a href="#verify">檔案校驗方式</a></nav>
 <section id="install"><h2>第一次安裝與更新</h2><ol><li>下載 ZIP 並完整解壓縮到固定資料夾。公文助手另請參考下方設定。</li><li>在 Chrome 網址列輸入 <code>chrome://extensions/</code>，開啟「開發人員模式」，按「載入未封裝項目」，選取內含 manifest.json 的 <code>extension</code> 資料夾。</li><li>更新時請先儲存工作，備份原資料夾。從「詳細資料」核對載入來源，將新版檔案更新至原路徑，再按「重新載入」並核對版本。</li></ol></section>
+<section id="updater"><h2>Windows 一鍵更新</h2>
+<ol><li>第一次安裝擴充功能仍須使用上方的 ZIP 安裝步驟。已有舊版請先儲存工作、備份，從 Chrome 詳細資料記下原載入路徑。每套工具只連結一份正式版。</li>
+<li>在下載中心使用校內帳號下載共用更新助手。核對 ZIP 的 SHA-256 後解壓縮，關閉所有使用該資料夾的 Chrome，執行 FdesUpdate.exe。程式尚未加上 Windows 發行者簽章，如遭封鎖請洽資訊組。</li>
+<li>按「選取擴充功能資料夾」，選取原來的 extension 目錄。助手會另存備份，在原路徑加入校內下載及 Windows 通訊功能。重新開啟原 Chrome 個人資料，核對權限後啟用。若仍未連線，請在擴充功能頁重新載入一次。</li>
+<li>每次登入 Windows 後，從開始功能表開啟「復旦更新助手」。關閉管理視窗後仍在通知區執行。關閉借還書站、行事曆及公文工作分頁與側欄，再按資訊卡的「一鍵更新」。若驗證過期，先用同張卡的手動下載連結登入，回來重試。</li>
+<li>等待畫面重新整理，核對助手回報及版本。若 45 秒內沒有收到回報，助手會嘗試還原原檔，可能需要重新啟動 Chrome。請保留備份並洽資訊組。Office 轉檔助手仍依下方說明維護。</li></ol>
+<p>v1.0.0 首次發布，支援三套工具的簽章核對、備份、更新及失敗還原。僅接受已收錄的原始正式版，測試版及自行修改的資料夾請保留。</p>
+<small>FdesUpdate-1.0.0.zip · SHA-256</small><code>952567f188af74862df3d73784786c48bb4237a2e7642e28e71dc1ce0817d41e</code></section>
 <section><h2>查看已安裝版本</h2>
 <p>自助借還書站 0.7.8、行事曆匯入助手 1.4.0 起支援自動偵測。請用已安裝工具的 Chrome 個人資料開啟線上下載中心。頁面僅取得這兩個工具的版本號，不會取得借閱或行事曆內容。</p>
 <p>若顯示「未偵測到」，請先至 <code>chrome://extensions/</code> 查看是否已安裝並啟用。舊版須先手動更新一次。若 Chrome 提示網站存取權限，請確認是下載中心所在的 fd159-hub.github.io。完成後重新載入擴充功能，再按「重新檢查全部」。</p>
